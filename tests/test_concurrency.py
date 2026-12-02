@@ -124,7 +124,7 @@ class TestConcurrentReservations:
         # Check all failures are business logic failures, not crashes
         for ok, reason in results:
             if not ok:
-                assert "insufficient_stock" in reason or "error" in reason, (
+                assert reason.startswith("insufficient_stock:"), (
                     f"Unexpected failure reason: {reason}"
                 )
 
